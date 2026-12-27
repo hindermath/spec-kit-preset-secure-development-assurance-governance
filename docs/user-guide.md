@@ -1,10 +1,10 @@
 # Nutzungsleitfaden: secure-development-assurance-governance
 
-<!-- current-package: 0.1.11 -->
+<!-- current-package: 0.1.12 -->
 
-Paketkennung: **v0.1.11**. [Vorbereitung und Veröffentlichungsgrenze](release-0.1.11-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.1.12**. [Vorbereitung und Veröffentlichungsgrenze](release-0.1.12-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.1.11. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.1.12. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.1.7-validation.md).
 
@@ -85,6 +85,20 @@ Bei fehlendem Kontext, abgelaufenem Review oder Hash-Drift die Ursache klären. 
 Fehlt ein Command oder eine Vorlage, zuerst preset info und das unten verlinkte Manifest prüfen. Mindestwerkzeuge und aktive Installation prüfen. Unklarheit mit der Betreuung klären; weder Policy ändern, Validatoren abschalten noch einen nicht ausgeführten Test behaupten. Eine Schutzsperre bleibt eine Sperre.
 
 Diese Sprach- und Zugänglichkeitsrunde zielt auf CEFR B2 und anwendbare WCAG 2.2 AA. Statische Tests bescheinigen das Ziel nicht. Nicht tatsächlich ausgeführte Screenreader-, Braille- und Nutzendentests bleiben ungeprüft.
+
+Prüfe vor der ersten Änderung im gewählten Kontext das Gate `baseline`.
+Nach erfolgreicher Prüfung des gebundenen Manifests meldet das Inventar
+fehlende Dateien, abweichende Versionen und fehlerhafte Bindungen je Pfad.
+Ein Beispiel sind eine fehlende Checkliste und ein geändertes Projektdokument
+im selben Lauf. Die Prüfung endet dann mit Code 2. Bei ungültigem Manifest
+stoppt sie vor dem Lesen der referenzierten Dateien.
+
+Die Projektintegration pflegt die Quellen und Bindungen. Der Validator
+ändert sie nicht. Zusätzliche mitgeltende Dokumente im Manifest benötigen
+eine eigene Bindung. Dateien außerhalb des Inventars bleiben unberührt.
+Prüfe nach einer autorisierten Korrektur erneut. Ein gültiges Inventar
+ersetzt weder die Prüfung des Gate-Ergebnisses noch `delta`,
+`image-impact`, `closure` oder eine menschliche Entscheidung.
 
 <a id="references"></a>
 

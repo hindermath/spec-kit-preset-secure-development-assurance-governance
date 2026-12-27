@@ -1,10 +1,10 @@
 # Secure Development Assurance Governance
 
-<!-- current-package: 0.1.11 -->
+<!-- current-package: 0.1.12 -->
 
-Paketkennung: **v0.1.11**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.11-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.1.12**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.12-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.1.11. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.1.12. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.1.7-validation.md).
 
@@ -26,7 +26,7 @@ Validatoren, vier Gates und menschliche Entscheidungsrechte bleiben unverändert
 *Patch 0.1.7 adds the missing stable command-to-role contract. Validators, the four
 gates and human decision authority remain unchanged.*
 
-Paketversion / Package version: `v0.1.11`
+Paketversion / Package version: `v0.1.12`
 
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 
@@ -267,10 +267,16 @@ preset between them without granting execution or approval authority.*
 
 ## 5. Installation / Installation
 
-### Veröffentlichtes Tag-ZIP
+### Tag-ZIP nach Freigabe / Tag archive after publication
+
+Verwende diesen Befehl erst nach Veröffentlichung und Archivprüfung von
+v0.1.12. Verwende bis dahin für lokale Tests den Entwicklungs-Checkout.
+
+Use this command once v0.1.12 is published and its archive verified.
+Until then, use the development checkout for local tests.
 
 ~~~bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.11.zip --priority 15
+specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.12.zip --priority 15
 
 specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
@@ -484,6 +490,34 @@ Projekt außerhalb des Presets regeln.
 *Every gate records owner, reviewer, review time, due date, residual risk, and
 reevaluation trigger. The validator checks completeness and expiry but does
 not invent organizational authority.*
+
+## Vor der ersten Änderung / Before the first change
+
+Prüfe vor der ersten Änderung im gewählten Kontext das Gate `baseline`.
+Nach erfolgreicher Prüfung des gebundenen Manifests meldet das Inventar
+fehlende Dateien, abweichende Versionen und fehlerhafte Bindungen je Pfad.
+Ein Beispiel sind eine fehlende Checkliste und ein geändertes Projektdokument
+im selben Lauf. Die Prüfung endet dann mit Code 2. Bei ungültigem Manifest
+stoppt sie vor dem Lesen der referenzierten Dateien.
+
+Die Projektintegration pflegt die Quellen und Bindungen. Der Validator
+ändert sie nicht. Zusätzliche mitgeltende Dokumente im Manifest benötigen
+eine eigene Bindung. Dateien außerhalb des Inventars bleiben unberührt.
+Prüfe nach einer autorisierten Korrektur erneut. Ein gültiges Inventar
+ersetzt weder die Prüfung des Gate-Ergebnisses noch `delta`,
+`image-impact`, `closure` oder eine menschliche Entscheidung.
+
+Review `baseline` in the selected context before the first change.
+After verifying the bound manifest, the inventory reports missing files,
+version drift and binding errors by path. For example, a missing checklist
+and a changed project document are reported in the same run with exit code 2.
+An invalid manifest stops the check before it reads the referenced files.
+
+The project integration maintains sources and bindings. The validator leaves
+both intact. Extra related documents in the manifest need their own binding.
+Files outside the inventory remain untouched. Recheck after an authorized
+correction. A valid inventory still requires checking the gate outcome.
+Evaluate `delta`, `image-impact`, `closure` and human decisions separately.
 
 <a id="assurance-section-10"></a>
 

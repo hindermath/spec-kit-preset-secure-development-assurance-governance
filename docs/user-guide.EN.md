@@ -1,8 +1,8 @@
 # User guide: secure-development-assurance-governance
 
-<!-- current-package: 0.1.11 -->
+<!-- current-package: 0.1.12 -->
 
-Package identity: **v0.1.11**. [Preparation and publication boundary](release-0.1.11-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+Package identity: **v0.1.12**. [Preparation and publication boundary](release-0.1.12-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.1.7-validation.md).
 
@@ -83,6 +83,18 @@ Resolve missing contexts, expired reviews or hash drift. Do not rename evidence 
 If a command or template is missing, inspect preset info and the manifest below. Check the documented minimum tools and enabled installation. Resolve ambiguity with the maintainer; do not change policy, disable validators or claim an unperformed test. A safety blocker remains a blocker.
 
 This language/accessibility pass targets CEFR B2 and applicable WCAG 2.2 AA. Static tests do not certify that target. Screen-reader, Braille and representative-user tests not actually performed remain unverified.
+
+Review `baseline` in the selected context before the first change.
+After verifying the bound manifest, the inventory reports missing files,
+version drift and binding errors by path. For example, a missing checklist
+and a changed project document are reported in the same run with exit code 2.
+An invalid manifest stops the check before it reads the referenced files.
+
+The project integration maintains sources and bindings. The validator leaves
+both intact. Extra related documents in the manifest need their own binding.
+Files outside the inventory remain untouched. Recheck after an authorized
+correction. A valid inventory still requires checking the gate outcome.
+Evaluate `delta`, `image-impact`, `closure` and human decisions separately.
 
 <a id="references"></a>
 
