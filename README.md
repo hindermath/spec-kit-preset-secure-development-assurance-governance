@@ -1,10 +1,10 @@
 # Secure Development Assurance Governance
 
-<!-- current-package: 0.1.11 -->
+<!-- current-package: 0.1.12 -->
 
-Paketkennung: **v0.1.11**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.11-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.1.12**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.12-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.1.11. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.1.12. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.1.7-validation.md).
 
@@ -26,7 +26,7 @@ Validatoren, vier Gates und menschliche Entscheidungsrechte bleiben unverändert
 *Patch 0.1.7 adds the missing stable command-to-role contract. Validators, the four
 gates and human decision authority remain unchanged.*
 
-Paketversion / Package version: `v0.1.11`
+Paketversion / Package version: `v0.1.12`
 
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 
@@ -267,10 +267,16 @@ preset between them without granting execution or approval authority.*
 
 ## 5. Installation / Installation
 
-### Veröffentlichtes Tag-ZIP
+### Tag-ZIP nach Freigabe / Tag archive after publication
+
+Verwende diesen Befehl erst nach Veröffentlichung und Archivprüfung von
+v0.1.12. Verwende bis dahin für lokale Tests den Entwicklungs-Checkout.
+
+Use this command once v0.1.12 is published and its archive verified.
+Until then, use the development checkout for local tests.
 
 ~~~bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.11.zip --priority 15
+specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.12.zip --priority 15
 
 specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
