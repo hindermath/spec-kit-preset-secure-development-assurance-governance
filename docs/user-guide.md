@@ -86,6 +86,20 @@ Fehlt ein Command oder eine Vorlage, zuerst preset info und das unten verlinkte 
 
 Diese Sprach- und Zugänglichkeitsrunde zielt auf CEFR B2 und anwendbare WCAG 2.2 AA. Statische Tests bescheinigen das Ziel nicht. Nicht tatsächlich ausgeführte Screenreader-, Braille- und Nutzendentests bleiben ungeprüft.
 
+Prüfe vor der ersten Änderung im gewählten Kontext das Gate `baseline`.
+Nach erfolgreicher Prüfung des gebundenen Manifests meldet das Inventar
+fehlende Dateien, abweichende Versionen und fehlerhafte Bindungen je Pfad.
+Ein Beispiel sind eine fehlende Checkliste und ein geändertes Projektdokument
+im selben Lauf. Die Prüfung endet dann mit Code 2. Bei ungültigem Manifest
+stoppt sie vor dem Lesen der referenzierten Dateien.
+
+Die Projektintegration pflegt die Quellen und Bindungen. Der Validator
+ändert sie nicht. Zusätzliche mitgeltende Dokumente im Manifest benötigen
+eine eigene Bindung. Dateien außerhalb des Inventars bleiben unberührt.
+Prüfe nach einer autorisierten Korrektur erneut. Ein gültiges Inventar
+ersetzt weder die Prüfung des Gate-Ergebnisses noch `delta`,
+`image-impact`, `closure` oder eine menschliche Entscheidung.
+
 <a id="references"></a>
 
 ## Vorlagen und Vertiefung
