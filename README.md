@@ -1,6 +1,6 @@
 # Secure Development Assurance Governance
 
-<!-- current-package: 0.1.12 -->
+<!-- current-package: 0.1.13 -->
 
 [Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
@@ -10,13 +10,17 @@ Prüfe, ob die Belege zur sicheren Entwicklung noch zum Projektstand passen.
 
 ## Einstieg / Getting started
 
-**v0.1.12** · Spec Kit `>=0.8.3` · Priorität / Priority **15**
+**v0.1.13** · Spec Kit `>=0.8.3` · Priorität / Priority **15**
 
 1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
 2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info secure-development-assurance-governance` mit der [Paketbeschreibung](preset.yml). Prüfe zuerst `security-governance` ab 0.6.1.
 3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.1.12) · [Versionshinweise v0.1.12](docs/release-0.1.12-validation.md) · [Früherer Nachweis v0.1.7](docs/release-0.1.7-validation.md)
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) · [Versionshinweise v0.1.13](docs/release-0.1.13-validation.md) · [Früherer Nachweis v0.1.7](docs/release-0.1.7-validation.md)
+
+Installiere v0.1.13 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.1.13 only once the release page lists this version and its verified archive.
 
 **English**
 
@@ -28,7 +32,7 @@ Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand
 
 Earlier changes apply to the versions named there. Your installation may differ from this package.
 
-Paketversion / Package version: `v0.1.12`
+Paketversion / Package version: `v0.1.13`
 
 Status: Veröffentlichung über die Release-Seite prüfen / verify publication on the release page
 
@@ -277,12 +281,12 @@ preset between them without granting execution or approval authority.*
 
 ### Tag-ZIP nach Freigabe / Tag archive after publication
 
-Prüfe vor der Installation das veröffentlichte Archiv für v0.1.12.
+Prüfe vor der Installation das veröffentlichte Archiv für v0.1.13.
 
-Check the published archive for v0.1.12 before installing.
+Check the published archive for v0.1.13 before installing.
 
 ~~~bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.12.zip --priority 15
+specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.13.zip --priority 15
 
 specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
