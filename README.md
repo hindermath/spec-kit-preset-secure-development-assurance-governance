@@ -2,29 +2,31 @@
 
 <!-- current-package: 0.1.12 -->
 
-Paketkennung: **v0.1.12**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.1.12-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
-<span lang="en">Package identity: v0.1.12. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Prüfe, ob die Belege zur sicheren Entwicklung noch zum Projektstand passen.
 
-[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.1.7-validation.md).
+<a id="preset-start"></a>
 
-Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+## Einstieg / Getting started
 
-<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+**v0.1.12** · Spec Kit `>=0.8.3` · Priorität / Priority **15**
 
-**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info secure-development-assurance-governance` mit der [Paketbeschreibung](preset.yml). Prüfe zuerst `security-governance` ab 0.6.1.
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-Historisches Basispaket **v0.1.7**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.1.12) · [Versionshinweise v0.1.12](docs/release-0.1.12-validation.md) · [Früherer Nachweis v0.1.7](docs/release-0.1.7-validation.md)
 
-*Historical base package v0.1.7. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+**English**
 
+Check whether evidence of secure development still matches the project. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Check for `security-governance` 0.6.1 or later first. [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
-Patch **0.1.7** ergänzt den fehlenden stabilen Command-zu-Rolle-Vertrag.
-Validatoren, vier Gates und menschliche Entscheidungsrechte bleiben unverändert.
-[Release-Nachweis / Release evidence](docs/release-0.1.7-validation.md).
+## Technische Referenz / Technical reference
 
-*Patch 0.1.7 adds the missing stable command-to-role contract. Validators, the four
-gates and human decision authority remain unchanged.*
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
 
 Paketversion / Package version: `v0.1.12`
 
@@ -249,6 +251,10 @@ stable contract: no new dynamic selection, schema 3 or live-chat model switching
 
 ### Empfohlene Reihenfolge
 
+Diese Auswahl zeigt ein Beispiel. Prüfe die für dein Projekt festgelegten Presets.
+
+This is an example selection. Check the presets chosen for your project.
+
 | Priorität | Preset | Rolle |
 |---:|---|---|
 | 10 | [security-governance](https://github.com/hindermath/spec-kit-preset-security-governance) | Sichere Entwicklung und Secure SDLC |
@@ -267,13 +273,13 @@ preset between them without granting execution or approval authority.*
 
 ## 5. Installation / Installation
 
+<a id="preset-install"></a>
+
 ### Tag-ZIP nach Freigabe / Tag archive after publication
 
-Verwende diesen Befehl erst nach Veröffentlichung und Archivprüfung von
-v0.1.12. Verwende bis dahin für lokale Tests den Entwicklungs-Checkout.
+Prüfe vor der Installation das veröffentlichte Archiv für v0.1.12.
 
-Use this command once v0.1.12 is published and its archive verified.
-Until then, use the development checkout for local tests.
+Check the published archive for v0.1.12 before installing.
 
 ~~~bash
 specify preset add --from https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/archive/refs/tags/v0.1.12.zip --priority 15
@@ -283,11 +289,9 @@ specify preset resolve secure-development-evidence-contract
 specify check
 ~~~
 
-Der v0.1.7-Befehl gilt erst nach gesonderter Veröffentlichung. Bis dahin ist
-dies ein Release-Kandidat, kein bereits verfügbares Tag-ZIP.
+Die lokale Installation ist eine Alternative für die Entwicklung.
 
-*The v0.1.7 command applies only after separate publication. Until then this
-is a release candidate, not an available tag archive.*
+The local option below is an alternative for development.
 
 ### Lokaler Entwicklungs-Checkout
 
@@ -986,7 +990,6 @@ human decision boundaries remain valid.*
 Each risk requires `scope`, `rationale`, and a valid, unexpired `reviewDue`.
 For `ReadyWithAcceptedRisks`, `assessmentIds` must bind every open or
 unfulfilled required assessment to an accepted risk.
-
 
 `v0.1.2` korrigiert SDA-FT-003 an der gemeinsamen Risiko-Pruefgrenze fuer
 Status und alle vier Gate-Reviews. `acceptedRisks.id` muss in beiden Shells
