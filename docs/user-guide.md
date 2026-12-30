@@ -1,10 +1,10 @@
 # Secure Development Assurance Governance – Anleitung
 
-<!-- current-package: 0.1.12 -->
+<!-- current-package: 0.1.13 -->
 
 [English](user-guide.EN.md) · [Technische Referenz](../README.md)
 
-**v0.1.12** · [Veröffentlichung](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.1.12) · [Versionshinweise v0.1.12](release-0.1.12-validation.md) · [Früherer Nachweis v0.1.7](release-0.1.7-validation.md)
+**v0.1.13** · [Veröffentlichung](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) · [Versionshinweise v0.1.13](release-0.1.13-validation.md) · [Früherer Nachweis v0.1.7](release-0.1.7-validation.md)
 
 [Start](#start) · [Beispiel](#example) · [Begriffe](#terms) · [Rollen](#routing) · [Fehlerhilfe](#help) · [Quellen](#references)
 
@@ -27,7 +27,7 @@ specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
 ~~~
 
-`info` soll `secure-development-assurance-governance` in Version v0.1.12 zeigen. `resolve` zeigt, aus welcher Quelle die Vorlage stammt. Prüfe diese Quelle vor der Nutzung. Bei Abweichungen kläre zuerst das Projektprofil.
+`info` soll `secure-development-assurance-governance` in Version v0.1.13 zeigen. `resolve` zeigt, aus welcher Quelle die Vorlage stammt. Prüfe diese Quelle vor der Nutzung. Bei Abweichungen kläre zuerst das Projektprofil.
 
 <a id="example"></a>
 
