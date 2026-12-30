@@ -1087,3 +1087,21 @@ erfolgreicher Felderprobung und einem getrennten ausdrücklichen Auftrag.
 *Version 0.1.0 is the first public field-evaluation release. Public repository
 availability does not imply inclusion in the GitHub Spec Kit Community
 Catalog.*
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [TinyCalc][practice-1] und [absdd-image-sandbox][practice-2] führen v0.1.11 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`Partial`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Die Prüfspur erfasst unter anderem die Herkunft von Werkzeugen.
+- **Kontinuierliche Verbesserung** — Nach fehlenden Basisdateien sieht das Runbook eine Vollständigkeitsprüfung vor dem ersten Feature vor. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Eine vollständige externe Prüfung steht aus.
+
+- **Practical use** — [TinyCalc][practice-1] and [absdd-image-sandbox][practice-2] list v0.1.11 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`Partial`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The review trail covers tool provenance among other checks.
+- **Continuous improvement** — After baseline files were missing, the runbook calls for a completeness check before the first feature. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. Full external assurance remains open.
+
+[practice-1]: https://github.com/hindermath/TinyCalc/blob/ccdd4c7e485866bc1f71e9214739cac19cf354e2/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/absdd-image-sandbox/blob/6b9d216d52f3e45bab8395c3b4827d6807e79c5e/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-scoped-reviews
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run
