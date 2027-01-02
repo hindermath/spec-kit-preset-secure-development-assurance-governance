@@ -389,7 +389,7 @@ function Test-SDAArtifactReview {
     foreach ($shell in @('Bash','PowerShell')) {
         Assert-SDATest ($pair.$shell.ExitCode -eq 0) "$shell valid inventory rejected $($pair.$shell.StdErr)"
     }
-    foreach ($mutation in @('components','scope','source','wildcard','limits','binary')) {
+    foreach ($mutation in @('components','scope','source','wildcard','limits','del','c1','binary')) {
         $copy = Read-SDATestJson $path
         $artifact = $copy.artifactEvidence[0]
         switch ($mutation) {
@@ -398,6 +398,11 @@ function Test-SDAArtifactReview {
             source { $artifact.reviewedFindings[0].sourceSha256 = 'f' * 64 }
             wildcard { $artifact.reviewedFindings[0].id = '*' }
             limits { $artifact.limits = '' }
+            { $_ -in @('del','c1') } {
+                $control = if ($_ -eq 'del') { [char]127 } else { [char]159 }
+                $artifact.path = 'docs/secure-development/binary' + $control + '.bin'
+                Copy-Item -LiteralPath $file -Destination (Join-Path $temporaryRoot $artifact.path)
+            }
             binary { Add-Content -LiteralPath $file -Value 'changed' }
         }
         Write-SDATestJson $path $copy

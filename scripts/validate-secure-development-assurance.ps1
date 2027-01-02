@@ -644,7 +644,7 @@ function Test-SDAArtifactEvidence {
     foreach ($entry in $block.Value) {
         $path = Get-SDAText $entry 'path' 'artifactEvidence.path'
         Test-SDARelativePath $path 'artifactEvidence.path'
-        if ($path -match '[:\x00-\x1f]') { Stop-SDAValidation 'artifactEvidence.path ist ungültig.' }
+        if ($path -match '[:\x00-\x1f\x7f-\x9f]') { Stop-SDAValidation 'artifactEvidence.path ist ungültig.' }
         $file = Resolve-SDAConfinedFile (Join-Path $script:RepositoryRoot $path) $script:RepositoryRoot 'artifactEvidence'
         $digest = Get-SDAText $entry 'sha256' 'artifactEvidence.sha256'
         if ($digest -cnotmatch '^[a-f0-9]{64}$' -or

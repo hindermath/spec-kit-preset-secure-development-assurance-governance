@@ -480,13 +480,16 @@ validate_image_impact() {
 
 validate_artifact_evidence() {
   local file="$1" rows path expected physical actual
-  if ! "${SDA_JQ[@]}" -e 'has("artifactEvidence")' "$file" >/dev/null; then return; fi
+  local present
+  present="$("${SDA_JQ[@]}" -r 'has("artifactEvidence")' "$file")" || die 'artifactEvidence ungeprüft.'
+  [[ "$present" != false ]] || return 0
+  [[ "$present" == true ]] || die 'artifactEvidence ungeprüft.'
   "${SDA_JQ[@]}" -e '
     def text: type == "string" and test("\\S");
     def nonempty: type == "array" and length > 0;
     .artifactEvidence | nonempty and all(.[];
       . as $entry |
-      (.path | text and (test("[:[:cntrl:]]") | not)) and
+      (.path | text and (explode | all(. >= 32 and . != 58 and (. < 127 or . > 159)))) and
       (.sha256 | type == "string" and test("^[a-f0-9]{64}$") and length == 64) and
       (.version | text) and (.inventorySource | text) and
       (.coverage == "direct" or (.coverage == "supplementary" and (.limits | text))) and

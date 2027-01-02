@@ -137,12 +137,66 @@ than rewriting historical hash-bound evidence. Hash normalization and human
 decision authority are unchanged. Ordinary prose ends the metadata area, even
 before its first table; a later example cannot substitute for an active field.
 
+
+## Paket und Stückliste / Package and component list
+
+DE: Für ausgelieferte Programme in `closure.json` eine nichtleere Liste
+`artifactEvidence` führen. Pro Datei den relativen Pfad `path`, die SHA-256-
+Prüfsumme der Originalbytes `sha256`, `version` und die Quelle der Stückliste
+`inventorySource` nennen. Trage unter `components` für jede Komponente `id`
+und `scope` ein. Die Werte `build`, `test`, `runtime` und `unknown` stehen für
+Bau, Test, Laufzeit und ungeklärte Zuordnung. Ohne Paket bleibt die bisherige
+Prüfung bestehen. Die Projektprüfung muss den Umfang vorab festlegen.
+
+Bei leerem Binärscan die Ursache untersuchen. Für einen Ersatzbeleg
+`coverage: supplementary` und die Aussagegrenzen in `limits` eintragen.
+Nur ein direkter Nachweis erhält `coverage: direct`. Ein Scan ohne Komponenten
+erfüllt die Prüfung nicht. Pro geprüftem Einzelfund unter `reviewedFindings`
+die Kennung `id`, Originalquelle `source`, Version `version`, Grund `reason`
+und unabhängig ermittelte Originalprüfsumme `sourceSha256` eintragen.
+Ohne solche Fälle gilt eine leere Liste. Keine Werte aus Geheimnissen aufnehmen.
+Die Prüfung liest die lokale Datei erneut. Sie erteilt keine Ausnahme.
+
+EN: For shipped programs include a nonempty `artifactEvidence` list in
+`closure.json`. Per file record the relative `path`, raw `sha256`, `version`
+and `inventorySource`. Each item in `components` needs an `id` and a `scope`
+of `build`, `test`, `runtime` or `unknown`. Existing checks apply when no package
+is delivered. The project review must define the scope in advance.
+
+Investigate empty binary scans. Record `coverage: supplementary` and `limits`
+for alternative evidence. Reserve `coverage: direct` for direct evidence.
+An empty component list fails validation. For each individually reviewed
+finding in `reviewedFindings` supply `id`, original `source`, `version`,
+`reason` and independently determined `sourceSha256`. Use an empty list when
+there are none. Exclude secret values. The check rereads the local file.
+It grants no exception.
+
 ## Closure / Closure
 
 `closure.json` enthält:
 
 ~~~json
 {
+  "artifactEvidence": [
+    {
+      "path": "out/runtime.bin",
+      "sha256": "<sha256>",
+      "version": "1.0",
+      "inventorySource": "lock file and build record",
+      "coverage": "supplementary",
+      "limits": "Static linkage unknown",
+      "components": [{"id": "library@1", "scope": "unknown"}],
+      "reviewedFindings": [
+        {
+          "id": "finding-001",
+          "version": "1.0",
+          "source": "vendor distribution",
+          "sourceSha256": "<original-sha256>",
+          "reason": "Public constant confirmed against original"
+        }
+      ]
+    }
+  ],
   "humanDecisions": {
     "technicalValidation": {"status": "Open", "authority": "<role>", "evidence": "<reference>"},
     "pilotAuthorization": {"status": "Open", "authority": "<role>", "evidence": "<reference>"},
