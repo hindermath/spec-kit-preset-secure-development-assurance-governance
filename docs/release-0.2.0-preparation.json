@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "presetId": "secure-development-assurance-governance",
+  "packageVersion": "0.2.0",
+  "historicalPublicationVersion": "0.1.7",
+  "candidate_status": "Prepared",
+  "release_status": "NotEstablishedAtPreparation",
+  "sourceCommit": "63900d298ff7ac4dabe962f84ffe8a87842c54be",
+  "previousReleaseVersion": "0.1.13",
+  "externalPublicationEvidence": "https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases/tag/v0.2.0",
+  "runtimeChanged": true,
+  "generatorSchemaChanged": false,
+  "changeKind": "EvidenceValidation",
+  "authorizationReference": "Maintainer approval for evidence validation, MergeAndSync and release.",
+  "preparedAt": "2027-01-02T17:30:33.040671+00:00",
+  "commandsChanged": true,
+  "authorizationScope": "MergeAndSync",
+  "metadataCorrectionApproved": true
+}

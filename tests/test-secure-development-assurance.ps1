@@ -369,6 +369,52 @@ function Invoke-SDANegativeCase {
     Assert-SDATest (-not [string]::IsNullOrWhiteSpace($pair.PowerShell.StdErr)) "PowerShell cause missing: $ExpectedText"
 }
 
+function Test-SDAArtifactReview {
+    New-SDATestFixture
+    $path = Join-Path $temporaryRoot "$contextRelative/closure.json"
+    $document = Read-SDATestJson $path
+    $relative = 'docs/secure-development/binary.bin'
+    $file = Join-Path $temporaryRoot $relative
+    $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+    $entry = [ordered]@{
+        path = $relative; sha256 = $hash; version = '1.0'
+        coverage = 'supplementary'; limits = 'Linkage unknown'; inventorySource = 'Pinned lock'
+        components = @(@{ id = 'library@1'; scope = 'unknown' })
+        reviewedFindings = @(@{id = 'item-1'; version = '1.0'; source = 'vendor'
+            reason = 'Public test constant'; sourceSha256 = $hash})
+    }
+    $document | Add-Member artifactEvidence @($entry)
+    Write-SDATestJson $path $document
+    $pair = Invoke-SDAReviewPair closure
+    foreach ($shell in @('Bash','PowerShell')) {
+        Assert-SDATest ($pair.$shell.ExitCode -eq 0) "$shell valid inventory rejected $($pair.$shell.StdErr)"
+    }
+    foreach ($mutation in @('components','scope','source','wildcard','limits','del','c1','binary')) {
+        $copy = Read-SDATestJson $path
+        $artifact = $copy.artifactEvidence[0]
+        switch ($mutation) {
+            components { $artifact.components = @() }
+            scope { $artifact.components[0].scope = 'invalid' }
+            source { $artifact.reviewedFindings[0].sourceSha256 = 'f' * 64 }
+            wildcard { $artifact.reviewedFindings[0].id = '*' }
+            limits { $artifact.limits = '' }
+            { $_ -in @('del','c1') } {
+                $control = if ($_ -eq 'del') { [char]127 } else { [char]159 }
+                $artifact.path = 'docs/secure-development/binary' + $control + '.bin'
+                Copy-Item -LiteralPath $file -Destination (Join-Path $temporaryRoot $artifact.path)
+            }
+            binary { Add-Content -LiteralPath $file -Value 'changed' }
+        }
+        Write-SDATestJson $path $copy
+        $pair = Invoke-SDAReviewPair closure
+        foreach ($shell in @('Bash','PowerShell')) {
+            Assert-SDATest ($pair.$shell.ExitCode -eq 2) "$shell accepted inventory drift $mutation"
+        }
+        Write-SDATestJson $path $document
+    }
+    'PASS: artifact review in both shells'
+}
+
 function Test-SDAInventory {
     # Erweiterungen bleiben in Projektverantwortung. Keine Reparatur im Validator.
     # Project-owned additions must survive successful and failing checks.
@@ -921,6 +967,7 @@ try {
         }
     }
 
+    Test-SDAArtifactReview
     Test-SDAInventory
     Test-SDAActiveMetadata
     Test-SDAContextAndRiskTypes

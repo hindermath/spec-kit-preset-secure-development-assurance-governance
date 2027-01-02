@@ -478,8 +478,42 @@ validate_image_impact() {
   fi
 }
 
+validate_artifact_evidence() {
+  local file="$1" rows path expected physical actual
+  local present
+  present="$("${SDA_JQ[@]}" -r 'has("artifactEvidence")' "$file")" || die 'artifactEvidence ungeprüft.'
+  [[ "$present" != false ]] || return 0
+  [[ "$present" == true ]] || die 'artifactEvidence ungeprüft.'
+  "${SDA_JQ[@]}" -e '
+    def text: type == "string" and test("\\S");
+    def nonempty: type == "array" and length > 0;
+    .artifactEvidence | nonempty and all(.[];
+      . as $entry |
+      (.path | text and (explode | all(. >= 32 and . != 58 and (. < 127 or . > 159)))) and
+      (.sha256 | type == "string" and test("^[a-f0-9]{64}$") and length == 64) and
+      (.version | text) and (.inventorySource | text) and
+      (.coverage == "direct" or (.coverage == "supplementary" and (.limits | text))) and
+      (.components | nonempty and all(.[];
+        (.id | text) and (.scope | IN("build","test","runtime","unknown")))) and
+      (.reviewedFindings | type == "array" and all(.[];
+        (.id | text and (test("[*?]") | not)) and (.source | text) and
+        (.version | text) and (.reason | text) and .sourceSha256 == $entry.sha256)))
+  ' "$file" >/dev/null || die 'artifactEvidence ist unvollständig.'
+  rows="$("${SDA_JQ[@]}" -r '.artifactEvidence[] | [.path,.sha256] | @tsv' "$file")" || die 'artifactEvidence fehlt.'
+  while IFS=$'\t' read -r path expected; do
+    validate_relative_path "$path" artifactEvidence
+    physical="$(resolve_confined_file "$PWD/$path" "$PWD" artifactEvidence)" || die 'artifactEvidence fehlt.'
+    if command -v sha256sum >/dev/null 2>&1; then
+      actual="$(sha256sum < "$physical" | awk '{print $1}')"
+    else
+      actual="$(shasum -a 256 < "$physical" | awk '{print $1}')"
+    fi
+    [[ "$actual" == "$expected" ]] || die 'artifactEvidence SHA-256 stimmt nicht.'
+  done <<< "$rows"
+}
 validate_closure() {
   local file="$1"
+  validate_artifact_evidence "$file"
   "${SDA_JQ[@]}" -e '(if has("nextAction") and .nextAction != null then .nextAction else "" end) | (type == "string" and (explode | all(. >= 32 and (. <= 126 or . >= 160) and . != 8232 and . != 8233)))' "$file" >/dev/null ||
     die 'nextAction enthält Steuerzeichen oder ist kein Text.'
   "${SDA_JQ[@]}" -e '.humanDecisions | type == "object" and has("technicalValidation") and has("pilotAuthorization") and has("projectAcceptance") and has("generalRelease") and all(.[]; type == "object" and (.status | type == "string") and (.authority | type == "string") and (.evidence | type == "string"))' "$file" >/dev/null ||

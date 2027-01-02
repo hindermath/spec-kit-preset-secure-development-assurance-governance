@@ -104,14 +104,14 @@ $fixture = Get-Content (Join-Path $PSScriptRoot 'fixtures/documentation-package.
 $version = $fixture.publicationEvidenceVersion
 # Nur Änderungen an der Skriptlaufzeit setzen runtimeChanged.
 # Only executable validator changes set runtimeChanged.
-$expectedRuntimeChange = $packageVersion -cin @('0.1.9', '0.1.12')
+$expectedRuntimeChange = $packageVersion -cin @('0.1.9', '0.1.12', '0.2.0')
 Assert-ReleaseStatus ($fixture.version -ceq $packageVersion -and [version]$version -lt [version]$packageVersion) 'explicit earlier publication record, not current-package publication'
 $preparation = Get-Content (Join-Path $root "docs/release-$packageVersion-preparation.json") -Raw | ConvertFrom-Json
-Assert-ReleaseStatus ($packageVersion -ceq '0.1.13' -and
-    $preparation.previousReleaseVersion -ceq '0.1.12' -and
-    $preparation.changeKind -ceq 'DocumentationPatch' -and
+Assert-ReleaseStatus ($packageVersion -ceq '0.2.0' -and
+    $preparation.previousReleaseVersion -ceq '0.1.13' -and
+    $preparation.changeKind -ceq 'EvidenceValidation' -and
     $preparation.authorizationScope -ceq 'MergeAndSync' -and
-    $preparation.commandsChanged -is [bool] -and -not $preparation.commandsChanged) 'documentation patch and previous release'
+    $preparation.commandsChanged -is [bool] -and $preparation.commandsChanged) 'validator change and previous release'
 Assert-ReleaseStatus ($preparation.presetId -ceq $id -and $preparation.packageVersion -ceq $packageVersion -and
     $preparation.historicalPublicationVersion -ceq $version -and $preparation.candidate_status -ceq 'Prepared' -and
     $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq $expectedRuntimeChange -and
