@@ -1,10 +1,10 @@
 # Secure Development Assurance Governance – User guide
 
-<!-- current-package: 0.1.13 -->
+<!-- current-package: 0.2.0 -->
 
 [Deutsch](user-guide.md) · [English overview](../README.EN.md) · [Technical reference](../README.md)
 
-**v0.1.13** · [Release](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) · [Version notes v0.1.13](release-0.1.13-validation.md) · [Earlier record v0.1.7](release-0.1.7-validation.md)
+**v0.2.0** · [Release](https://github.com/hindermath/spec-kit-preset-secure-development-assurance-governance/releases) · [Version notes v0.2.0](release-0.2.0-validation.md) · [Earlier record v0.1.7](release-0.1.7-validation.md)
 
 [Start](#start) · [Example](#example) · [Terms](#terms) · [Roles](#routing) · [Troubleshooting](#help) · [Sources](#references)
 
@@ -27,7 +27,7 @@ specify preset info secure-development-assurance-governance
 specify preset resolve secure-development-evidence-contract
 ~~~
 
-Expect `info` to show `secure-development-assurance-governance` at v0.1.13. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
+Expect `info` to show `secure-development-assurance-governance` at v0.2.0. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
 
 <a id="example"></a>
 
@@ -105,3 +105,5 @@ These names identify available starters; they are not an instruction to create e
 - [Manifest and prerequisites](../preset.yml)
 - [Stable command-role contract](../model-routing.json)
 - [Documentation scope, review and test limits](documentation-closeout.md)
+
+**v0.2.0** Check shipped files, component inventories and individually scoped scan dispositions during closure.

@@ -634,8 +634,53 @@ function Test-SDAImageImpact {
     }
 }
 
+function Test-SDAArtifactEvidence {
+    param([Parameter(Mandatory)][object]$Document)
+    $block = $Document.PSObject.Properties['artifactEvidence']
+    if ($null -eq $block) { return }
+    if ($block.Value -isnot [array] -or $block.Value.Count -eq 0) {
+        Stop-SDAValidation 'artifactEvidence muss eine nichtleere Liste sein.'
+    }
+    foreach ($entry in $block.Value) {
+        $path = Get-SDAText $entry 'path' 'artifactEvidence.path'
+        Test-SDARelativePath $path 'artifactEvidence.path'
+        if ($path -match '[:\x00-\x1f]') { Stop-SDAValidation 'artifactEvidence.path ist ungültig.' }
+        $file = Resolve-SDAConfinedFile (Join-Path $script:RepositoryRoot $path) $script:RepositoryRoot 'artifactEvidence'
+        $digest = Get-SDAText $entry 'sha256' 'artifactEvidence.sha256'
+        if ($digest -cnotmatch '^[a-f0-9]{64}$' -or
+            (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ine $digest) {
+            Stop-SDAValidation 'artifactEvidence SHA-256 stimmt nicht.'
+        }
+        foreach ($name in @('inventorySource', 'coverage', 'version')) { $null = Get-SDAText $entry $name $name }
+        if ($entry.coverage -cnotin @('direct', 'supplementary')) { Stop-SDAValidation 'Ungültige Abdeckung.' }
+        if ($entry.coverage -ceq 'supplementary') {
+            $null = Get-SDAText $entry 'limits' 'limits'
+        }
+        $components = $entry.PSObject.Properties['components'].Value
+        if ($components -isnot [array] -or $components.Count -eq 0) { Stop-SDAValidation 'Leere Stückliste.' }
+        foreach ($component in $components) {
+            $null = Get-SDAText $component 'id' 'id'
+            if ((Get-SDAText $component 'scope' 'scope') -cnotin @('build','test','runtime','unknown')) {
+                Stop-SDAValidation 'Ungültiger Komponentenbereich.'
+            }
+        }
+        $findings = $entry.PSObject.Properties['reviewedFindings'].Value
+        if ($findings -isnot [array]) { Stop-SDAValidation 'reviewedFindings muss eine Liste sein.' }
+        foreach ($finding in $findings) {
+            foreach ($name in @('id','source','version','reason')) {
+                $value = Get-SDAText $finding $name $name
+                if ($name -eq 'id' -and $value -match '[*?]') { Stop-SDAValidation 'Einzelfall erforderlich.' }
+            }
+            if ((Get-SDAText $finding 'sourceSha256' 'sourceSha256') -cne $digest) {
+                Stop-SDAValidation 'Abweichende Originaldatei.'
+            }
+        }
+    }
+}
+
 function Test-SDAClosure {
     param([Parameter(Mandatory)][object]$Document)
+    Test-SDAArtifactEvidence $Document
     $nextActionProperty = $Document.PSObject.Properties['nextAction']
     if ($nextActionProperty -and $null -ne $nextActionProperty.Value -and
         ($nextActionProperty.Value -isnot [string] -or
